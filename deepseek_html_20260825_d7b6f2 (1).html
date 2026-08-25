@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>V5Pay | Global Acquiring & Settlement</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f8faff;
+      color: #1a2639;
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 20, 80, 0.08);
+      padding: 3rem 2.5rem;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #eef3fc;
+      padding-bottom: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0a2540;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: #0057ff;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      color: #4a5b6e;
+      font-weight: 400;
+      margin-top: 4px;
+    }
+
+    .contact-btn {
+      background: #0057ff;
+      color: #fff;
+      padding: 0.6rem 1.8rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .contact-btn:hover {
+      background: #003fcc;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #0a2540;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.3px;
+    }
+
+    .section {
+      margin-bottom: 3rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 1rem 0 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #0a2540;
+      letter-spacing: -1px;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      color: #0057ff;
+    }
+
+    .hero .sub {
+      font-size: 1.3rem;
+      color: #2d4055;
+      margin-top: 0.8rem;
+      font-weight: 400;
+    }
+
+    .hero .desc {
+      max-width: 720px;
+      margin: 1.2rem auto 0;
+      font-size: 1.1rem;
+      color: #3d4f66;
+      background: #f0f6ff;
+      padding: 1.2rem 2rem;
+      border-radius: 60px;
+      display: inline-block;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: #f9fcff;
+      border-radius: 20px;
+      padding: 1.8rem 1.5rem;
+      border: 1px solid #e6edf8;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      border-color: #0057ff;
+      box-shadow: 0 8px 25px rgba(0, 87, 255, 0.06);
+    }
+
+    .card .emoji {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #0a2540;
+    }
+
+    .card p {
+      font-size: 0.98rem;
+      color: #3d536b;
+      margin-top: 0.4rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e6edf8;
+      color: #0a2540;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      margin-top: 0.6rem;
+      letter-spacing: 0.3px;
+    }
+
+    .contact-section {
+      background: #f2f8ff;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .contact-section h2 {
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-detail {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: #0a2540;
+      margin: 0.8rem 0;
+    }
+
+    .contact-detail a {
+      color: #0057ff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-detail a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-small {
+      color: #4f657e;
+      font-size: 0.95rem;
+      margin-top: 0.6rem;
+    }
+
+    hr {
+      margin: 2.5rem 0 1.5rem;
+      border: none;
+      border-top: 1px solid #e6edf8;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #6f85a0;
+      padding-top: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 1.5rem; }
+      .header { flex-direction: column; align-items: start; gap: 1rem; }
+      .hero h1 { font-size: 2rem; }
+      .hero .desc { font-size: 1rem; padding: 0.8rem 1.2rem; }
+      .contact-detail { font-size: 1.1rem; word-break: break-word; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 头部 -->
+  <div class="header">
+    <div class="logo">
+      <h1>V5<span>Pay</span></h1>
+      <div class="tagline">Global Acquiring · Settlement · Trust</div>
+    </div>
+    <a href="#contact" class="contact-btn">Let’s Talk</a>
+  </div>
+
+  <!-- 首页大标题 -->
+  <div class="hero section">
+    <h1>Connecting Your Business<br/>to the <span>World</span></h1>
+    <div class="sub">Global Acquiring &amp; Settlement Solutions</div>
+    <div class="desc">
+      🌍 Licensed · 🔒 PCI DSS Level 1 · 💰 $50M+ monthly transaction volume
+    </div>
+  </div>
+
+  <!-- 关于 -->
+  <div class="section">
+    <h2>About Me</h2>
+    <p style="font-size: 1.1rem; color: #1f3349; max-width: 800px;">
+      I’m <strong>Julieta Luo</strong>, Business Development at V5Pay.
+    </p>
+    <p style="color: #3d536b; margin-top: 0.6rem; max-width: 800px;">
+      Our team helps cross-border businesses, e-commerce sellers, and digital service providers 
+      accept payments globally and settle funds efficiently — fully compliant and secure.
+    </p>
+    <p style="color: #3d536b; margin-top: 0.6rem; max-width: 800px;">
+      We don’t do empty promises. We solve real problems: getting your products sold worldwide 
+      and your money back where it belongs — safely and on time.
+    </p>
+  </div>
+
+  <!-- 3个核心成果 -->
+  <div class="section">
+    <h2>Why V5Pay</h2>
+    <div class="cards">
+      <div class="card">
+        <span class="emoji">🌍</span>
+        <h3>Multi‑Licensed</h3>
+        <p>Licensed in the US, Hong Kong, EU and other key markets. Your business stays compliant across borders.</p>
+        <span class="badge">Regulated</span>
+      </div>
+      <div class="card">
+        <span class="emoji">🔒</span>
+        <h3>PCI DSS Level 1</h3>
+        <p>Highest-level security certification. We protect your customers' payment data and reduce fraud risk.</p>
+        <span class="badge">Certified</span>
+      </div>
+      <div class="card">
+        <span class="emoji">💰</span>
+        <h3>$50M+ Monthly Volume</h3>
+        <p>Trusted by thousands of merchants. We handle high-volume, cross-border transactions with stability.</p>
+        <span class="badge">Proven</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 联系 -->
+  <div id="contact" class="contact-section">
+    <h2>Let’s Talk Business</h2>
+    <p style="color: #2d4a6a; max-width: 500px; margin: 0 auto 1.2rem;">
+      Looking for a better payment partner? Let’s have a conversation.
+    </p>
+    <div class="contact-detail">
+      📱 <a href="https://wa.me/8618578799651" target="_blank">+86 185 7879 9651</a>
+    </div>
+    <div class="contact-detail" style="font-size: 1rem; font-weight: 400; color: #1f3349;">
+      ✉️ <a href="mailto:julieta@v5pay.com" style="font-weight: 400;">julieta@v5pay.com</a>
+    </div>
+    <div class="contact-small">
+      Or leave a message — I’ll reply within 24 hours.
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="footer">
+    © 2025 Julieta Luo · V5Pay · Built for trust
+  </div>
+
+</div>
+
+</body>
+</html>
